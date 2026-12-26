@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ART Studio — turn a script into manhwa panels</title>
+<meta name="description" content="Paste a script, attach character reference images, pick a style, and get comic panels, image prompts and a finished page." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="./" aria-label="ART Studio home">
+    <span class="brand-mark">ART</span>
+    <span class="brand-text">
+      <strong>ART Studio</strong>
+      <small>script &rarr; panels &rarr; page</small>
+    </span>
+  </a>
+  <div class="topbar-actions">
+    <input id="projectName" class="project-name" type="text" value="Untitled project" aria-label="Project name" />
+    <button id="btnPromptPack" class="btn ghost" type="button">Prompt pack</button>
+    <button id="btnReset" class="btn ghost danger" type="button">Reset</button>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ============ LEFT: inputs ============ -->
+  <div class="side">
+
+    <section class="card">
+      <div class="card-head">
+        <h2><span class="step">1</span> Script</h2>
+        <button id="btnExample" class="btn tiny ghost" type="button">Load example</button>
+      </div>
+      <textarea id="script" class="script-input" rows="12" spellcheck="false"
+        placeholder="Paste your scene here.&#10;&#10;First line can be the art direction (style, camera, mood).&#10;Each line is a beat; each sentence becomes a panel.&#10;&quot;Quoted words&quot; become speech bubbles."></textarea>
+      <div class="row">
+        <button id="btnBreak" class="btn primary" type="button">Break into panels</button>
+      </div>
+      <p class="hint">Named characters (Straw hat boy, Blond ninja boy…) are detected automatically and reused across panels.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2><span class="step">2</span> Art style</h2></div>
+      <div id="styleGrid" class="style-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2><span class="step">3</span> Direction</h2></div>
+      <textarea id="direction" rows="3" placeholder="Global direction applied to every panel — e.g. high-budget 2D anime fight scene, fluid sakuga animation, sharp impact frames, speed lines, strictly 2D hand-drawn, no 3D."></textarea>
+      <label class="field-label" for="negative">Avoid (negative prompt)</label>
+      <input id="negative" type="text" placeholder="3D render, CGI, text, watermark, extra fingers" />
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2><span class="step">4</span> Characters</h2>
+        <button id="btnAddChar" class="btn tiny ghost" type="button">+ Add</button>
+      </div>
+      <div id="charList" class="char-list"></div>
+      <p class="hint">Attach a reference image and every panel that names the character sends it along.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2><span class="step">5</span> Image API <span class="pill">optional</span></h2></div>
+      <label class="field-label" for="apiKey">API key</label>
+      <input id="apiKey" type="password" autocomplete="off" placeholder="Paste a Gemini API key to generate art" />
+      <label class="check"><input id="rememberKey" type="checkbox" /> Remember the key on this device</label>
+      <label class="field-label" for="baseUrl">API base URL</label>
+      <input id="baseUrl" type="text" spellcheck="false" value="https://generativelanguage.googleapis.com/v1beta" />
+      <label class="field-label" for="model">Model</label>
+      <div class="row">
+        <input id="model" type="text" spellcheck="false" list="modelList" placeholder="press Load models" />
+        <button id="btnLoadModels" class="btn ghost" type="button">Load models</button>
+      </div>
+      <datalist id="modelList"></datalist>
+      <p class="hint">No key? Everything else still works: panels, prompts, page preview and the prompt pack you can paste into any image model.</p>
+    </section>
+
+  </div>
+
+  <!-- ============ RIGHT: output ============ -->
+  <div class="stage">
+
+    <section class="card stage-card">
+      <div class="card-head">
+        <h2>Panels <span id="panelCount" class="count"></span></h2>
+        <div class="row tight">
+          <button id="btnGenerateAll" class="btn small primary" type="button">Generate all</button>
+          <button id="btnCopyAll" class="btn small ghost" type="button">Copy all prompts</button>
+        </div>
+      </div>
+      <div id="panelList" class="panel-list"></div>
+    </section>
+
+    <section class="card stage-card">
+      <div class="card-head">
+        <h2>Page preview</h2>
+        <div class="row tight">
+          <button id="btnRenderPage" class="btn small ghost" type="button">Refresh</button>
+          <button id="btnDownloadPage" class="btn small primary" type="button">Download PNG</button>
+        </div>
+      </div>
+      <div class="canvas-wrap"><canvas id="pageCanvas" width="900" height="600"></canvas></div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <span>ART Studio &middot; v1.0.0 &middot; 2026-12-26</span>
+  <span>Your script, references and key stay in this browser.</span>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
